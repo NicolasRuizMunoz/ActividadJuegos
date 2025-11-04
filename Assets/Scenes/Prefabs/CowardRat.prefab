@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6614610621576737113}
   - component: {fileID: 6513310260637824426}
   - component: {fileID: 5223449942038531555}
+  - component: {fileID: 7705156737575393463}
   m_Layer: 0
   m_Name: CowardRat
   m_TagString: Untagged
@@ -212,3 +213,15 @@ MonoBehaviour:
   stuckSpeedThreshold: 0.05
   stuckTimeToRepath: 0.45
   forcedEscapeTime: 0.6
+--- !u!114 &7705156737575393463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2759377762072200533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b35c37c405972344592abce185cc2c01, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

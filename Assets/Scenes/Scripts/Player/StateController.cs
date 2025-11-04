@@ -8,14 +8,14 @@ public class StateController : MonoBehaviour
 
     private SpriteRenderer sr;
     private PhysicsController physics;
-    private AudioController audio;
+    private AudioController audioCtrl; // <-- renombrado
 
     public bool IsAlive { get; private set; } = true;
 
     public void Connect(PhysicsController physics, AudioController audio)
     {
         this.physics = physics;
-        this.audio = audio;
+        this.audioCtrl = audio; // <-- renombrado
     }
 
     void Awake()
@@ -42,10 +42,10 @@ public class StateController : MonoBehaviour
         foreach (var tile in tiles)
         {
             Color c = Random.ColorHSV(
-                0f, 1f,    
-                0.7f, 1f, 
-                0.75f, 1f, 
-                1f, 1f     
+                0f, 1f,
+                0.7f, 1f,
+                0.75f, 1f,
+                1f, 1f
             );
             tile.color = c;
         }

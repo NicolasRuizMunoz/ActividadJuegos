@@ -15,11 +15,11 @@ public class CowardRatAI : MonoBehaviour
     [Header("Speeds")]
     [SerializeField] private float wanderSpeed = 1.6f;
     [SerializeField] private float fleeSpeed = 3.2f;
-    [SerializeField] private float approachSpeed = 2.4f; // de noche se acerca
+    [SerializeField] private float approachSpeed = 2.4f; 
 
     [Header("Hysteresis (player cerca/lejos)")]
-    [SerializeField] private float nearEnterRadius = 5f;   // para entrar a “player cerca”
-    [SerializeField] private float nearExitRadius = 6.5f; // para salir de “player cerca”
+    [SerializeField] private float nearEnterRadius = 5f; 
+    [SerializeField] private float nearExitRadius = 6.5f;
     private bool playerIsNear = false;
 
     [Header("Wander Area")]
@@ -30,13 +30,13 @@ public class CowardRatAI : MonoBehaviour
     [Header("Obstacle Avoidance")]
     [SerializeField] private LayerMask obstacleMask;
     [SerializeField] private float whiskerLength = 1.2f;
-    [SerializeField] private float whiskerSideBias = 0.5f;  // cuánto se abren los whiskers
+    [SerializeField] private float whiskerSideBias = 0.5f; 
     [SerializeField] private float steerStrength = 0.8f;
 
     [Header("Anti-Stuck")]
-    [SerializeField] private float stuckSpeedThreshold = 0.05f;  // si va más lento que esto…
-    [SerializeField] private float stuckTimeToRepath = 0.45f;  // …por este tiempo => escapar
-    [SerializeField] private float forcedEscapeTime = 0.6f;   // cuánto dura el escape forzado
+    [SerializeField] private float stuckSpeedThreshold = 0.05f;  
+    [SerializeField] private float stuckTimeToRepath = 0.45f; 
+    [SerializeField] private float forcedEscapeTime = 0.6f;  
     private float stuckTimer = 0f;
     private float escapeTimer = 0f;
     private Vector2 forcedEscapeDir = Vector2.zero;
@@ -123,10 +123,6 @@ public class CowardRatAI : MonoBehaviour
             Eval = self => DayNightManager.IsNight
         };
 
-        // Si está cerca:
-        //    Noche  -> Approach
-        //    Día    -> Flee
-        // Si no, Idle
         D1_PlayerNear.Yes = D2_IsNight;
         D1_PlayerNear.No = Idle;
 
@@ -146,7 +142,6 @@ public class CowardRatAI : MonoBehaviour
     // ---------- Acciones ----------
     private void DoIdle()
     {
-        // wander con evitación + anti-stuck suave
         WanderUpdate(wanderSpeed);
     }
 
@@ -167,18 +162,15 @@ public class CowardRatAI : MonoBehaviour
     {
         desiredDir = desiredDir.sqrMagnitude > 0.0001f ? desiredDir.normalized : Vector2.zero;
 
-        // Si estamos en “escape forzado”, lo respetamos
         if (escapeTimer > 0f)
         {
             escapeTimer -= Time.deltaTime;
             desiredDir = forcedEscapeDir;
         }
 
-        // Evitación de obstáculos
         desiredDir = ApplyObstacleAvoidance(desiredDir);
 
-        // Anti-stuck: si casi no avanzamos, prepara escape
-        float currSpeed = rb ? rb.linearVelocity.magnitude : 0f; // usa velocity si tu versión no tiene linearVelocity
+        float currSpeed = rb ? rb.linearVelocity.magnitude : 0f; 
         if (desiredDir.sqrMagnitude > 0.0001f)
         {
             if (currSpeed < stuckSpeedThreshold) stuckTimer += Time.deltaTime;
@@ -186,7 +178,6 @@ public class CowardRatAI : MonoBehaviour
 
             if (stuckTimer >= stuckTimeToRepath)
             {
-                // Elegir una dirección aleatoria, pero con preferencia de alejarse del jugador
                 forcedEscapeDir = PickEscapeDirection();
                 escapeTimer = forcedEscapeTime;
                 stuckTimer = 0f;
@@ -202,9 +193,6 @@ public class CowardRatAI : MonoBehaviour
 
     private Vector2 PickEscapeDirection()
     {
-        // Tomamos varias muestras alrededor. Elegimos la que:
-        // 1) no choque inmediatamente y
-        // 2) tenga mayor dot con “alejarse del player”.
         Vector2 best = UnityEngine.Random.insideUnitCircle.normalized;
         float bestScore = -999f;
 
@@ -247,7 +235,7 @@ public class CowardRatAI : MonoBehaviour
         if (hitL && hitR) steer -= fwd * steerStrength;
 
         Vector2 outDir = (fwd + steer);
-        if (outDir.sqrMagnitude < 1e-4f) outDir = fwd; // por si quedara cero
+        if (outDir.sqrMagnitude < 1e-4f) outDir = fwd; 
         return outDir.normalized;
     }
 

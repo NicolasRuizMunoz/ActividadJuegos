@@ -2621,9 +2621,11 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
-  obstacleCheckRadius: 0.4
+  obstacleCheckRadius: 0.2
   useDiagonals: 1
   preventCornerCutting: 1
+  drawAlways: 1
+  gizmoFill: 0.95
 --- !u!4 &1992840283
 Transform:
   m_ObjectHideFlags: 0
