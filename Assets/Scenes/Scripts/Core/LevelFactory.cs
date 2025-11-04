@@ -8,7 +8,9 @@ public class LevelFactory : MonoBehaviour
     [SerializeField] private GameObject horizontalWallPrefab;
     [SerializeField] private GameObject exitPrefab;
     [SerializeField] private GameObject gazerPrefab;
-    [SerializeField] private GameObject drunkenArcherPrefab;  
+    [SerializeField] private GameObject drunkenArcherPrefab;
+    [SerializeField] private GameObject cowardRatPrefab;      
+    [SerializeField] private GameObject hungryZombiePrefab;  
 
     [Header("Level file (Resources/Levels/<name>.json)")]
     [SerializeField] private string levelFileName = "exported_level"; // sin .json
@@ -64,6 +66,8 @@ public class LevelFactory : MonoBehaviour
             case "Exit": return exitPrefab;
             case "Gazer": return gazerPrefab;
             case "DrunkenArcher": return drunkenArcherPrefab;
+            case "CowardRat": return cowardRatPrefab;       
+            case "HungryZombie": return hungryZombiePrefab;   
             default: return null;
         }
     }

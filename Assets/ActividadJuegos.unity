@@ -814,6 +814,8 @@ MonoBehaviour:
   exitPrefab: {fileID: 6628290028310105234, guid: f2bd4f5883507114ea89be5b1daf0ca5, type: 3}
   gazerPrefab: {fileID: 7271131369837012967, guid: 4962ea08108a75e4a8e63cb70d1ae552, type: 3}
   drunkenArcherPrefab: {fileID: 8154370333683112134, guid: 9492717ff404e8e4383a7ee9ec63309d, type: 3}
+  cowardRatPrefab: {fileID: 2759377762072200533, guid: e1a16593ffb57c646a8adb481193d206, type: 3}
+  hungryZombiePrefab: {fileID: 8745701476845445429, guid: d70ffd8a144f83243988ea4ce391137b, type: 3}
   levelFileName: level1
   positionsAreWorldSpace: 1
   gridSize: 1
@@ -2117,7 +2119,7 @@ GameObject:
   - component: {fileID: 1929577745}
   - component: {fileID: 1929577744}
   - component: {fileID: 1929577743}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -2533,6 +2535,60 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1992840281
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1992840283}
+  - component: {fileID: 1992840282}
+  m_Layer: 0
+  m_Name: GridGraph
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1992840282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992840281}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f110833045c2604eaee1188671daad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  width: 28
+  height: 12
+  cellSize: 1
+  origin: {x: -14, y: -5}
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 64
+  obstacleCheckRadius: 0.4
+  useDiagonals: 1
+  preventCornerCutting: 1
+--- !u!4 &1992840283
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1992840281}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -13.7, y: -5, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2007796606
 GameObject:
   m_ObjectHideFlags: 0
@@ -2716,3 +2772,4 @@ SceneRoots:
   - {fileID: 120226339}
   - {fileID: 902578612}
   - {fileID: 811612576}
+  - {fileID: 1992840283}
