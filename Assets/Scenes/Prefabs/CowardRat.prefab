@@ -167,8 +167,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d937e71ccd33a64d83aa00664924e38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 2.2
-  turnLerp: 14
+  accel: 16
+  flipSprite: 1
 --- !u!114 &6513310260637824426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -194,7 +194,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 608d009c71933d54e92fe7ececd73a42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fleeRadius: 5
-  wanderJitter: 4
-  wanderRadius: 1.5
-  wanderOffset: 2
+  playerTag: Player
+  wanderSpeed: 1.6
+  fleeSpeed: 3.2
+  approachSpeed: 2.4
+  nearEnterRadius: 5
+  nearExitRadius: 6.5
+  areaHalfSize: {x: 3, y: 2}
+  waypointReach: 0.25
+  pickNewEvery: 2.5
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 64
+  whiskerLength: 1.2
+  whiskerSideBias: 0.5
+  steerStrength: 0.8
+  stuckSpeedThreshold: 0.05
+  stuckTimeToRepath: 0.45
+  forcedEscapeTime: 0.6

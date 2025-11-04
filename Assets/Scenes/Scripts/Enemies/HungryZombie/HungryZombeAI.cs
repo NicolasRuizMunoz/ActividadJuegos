@@ -30,7 +30,7 @@ public class HungryZombieAI : MonoBehaviour
         var go = GameObject.FindGameObjectWithTag(playerTag);
         if (go) player = go.transform;
 
-        if (!graph) graph = FindObjectOfType<GridGraph>();
+        if (!graph) graph = FindFirstObjectByType<GridGraph>();
     }
 
     void Update()
@@ -42,7 +42,7 @@ public class HungryZombieAI : MonoBehaviour
                 var go = GameObject.FindGameObjectWithTag(playerTag);
                 if (go) player = go.transform;
             }
-            if (!graph) graph = FindObjectOfType<GridGraph>();
+            if (!graph) graph = FindAnyObjectByType<GridGraph>();
 
             controller.SetDesiredDirection(Vector2.zero);
             return;

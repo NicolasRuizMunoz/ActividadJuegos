@@ -3,7 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class CowardRatController : MonoBehaviour
 {
-    [SerializeField] private float accel = 16f; 
+    [SerializeField] private float accel = 16f;
     [SerializeField] private bool flipSprite = true;
 
     private Rigidbody2D rb;
@@ -14,14 +14,16 @@ public class CowardRatController : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        sr = GetComponent<SpriteRenderer>(); 
+        sr = GetComponent<SpriteRenderer>();
     }
 
     public void SetDesiredVelocity(Vector2 vel)
     {
-        desiredVel = vel; 
+        desiredVel = vel;
         if (vel.sqrMagnitude > 0.0001f) lastFacing = vel.normalized;
     }
+
+    public Vector2 CurrentVelocity => rb ? rb.linearVelocity : Vector2.zero;
 
     void FixedUpdate()
     {
